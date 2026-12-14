@@ -25,7 +25,7 @@ export const profile = {
   phoneHref: "+212767775675",
   linkedin: "https://www.linkedin.com/in/moncef-diraa-5137562a0",
   gitlab: "https://gitlab.com/Diraa-moncef/my-security-project",
-  github: "", // TODO: ajouter https://github.com/<pseudo> (laisser vide pour masquer)
+  github: "https://github.com/Diraa-moncef/Cyber-Security",
   ctftime: "", // TODO: lien direct vers la page de l'équipe EMSIxploit sur ctftime.org
   // Déposez votre CV dans public/cv/ avec ce nom exact (ou modifiez le chemin).
   cvUrl: "/cv/Moncef-DIRAA-CV.pdf",
@@ -62,7 +62,7 @@ export const profile = {
   highlights: [
     { value: "Top 2", label: "Maroc sur CTFtime", sub: "avec EMSIxploit" },
     { value: "4", label: "Stages cyber", sub: "SOC · Audit · Pentest" },
-    { value: "eJPT", label: "Certifié", sub: "INE Security" },
+    { value: "eJPT · Sec+", label: "Certifié", sub: "INE · CompTIA" },
   ],
 };
 

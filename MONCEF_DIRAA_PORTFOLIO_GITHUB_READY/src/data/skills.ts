@@ -74,6 +74,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Sysmon", level: "solid" },
       { name: "MITRE ATT&CK", level: "core" },
       { name: "Incident Response", level: "solid" },
+      { name: "Gestion de crise cyber", level: "growing" },
       { name: "Digital Forensics", level: "growing" },
       { name: "Malware Analysis", level: "growing" },
     ],

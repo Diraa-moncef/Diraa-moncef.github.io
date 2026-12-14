@@ -51,7 +51,7 @@ Stack : **Next.js 14 (export statique) · TypeScript · Tailwind CSS · Framer M
 
 ## 3. Lancer en local
 
-Prérequis : **Node.js 18.17+** (20 recommandé).
+Facultatif — uniquement pour tester sur votre PC. Prérequis : **Node.js 18.17+** (20 recommandé). Le déploiement, lui, se fait sans terminal (section 5).
 
 ```bash
 npm install
@@ -68,11 +68,11 @@ npm start            # sert /out en local pour tester la version finale
 
 | Fichier | Champ | À faire |
 |---|---|---|
-| `public/cv/` | `Moncef-DIRAA-CV.pdf` | **Déposer le CV** (sinon les boutons CV donnent une 404) |
+| `public/cv/` | `Moncef-DIRAA-CV.pdf` | CV inclus — remplacez le fichier pour le mettre à jour (même nom) |
 | `src/data/profile.ts` | `github` | Lien GitHub (vide = masqué) |
 | | `ctftime` | Lien direct vers l'équipe EMSIxploit |
 | | `availability.since` | Période du stage PFE (ex. « Février 2027 ») |
-| `src/data/experience.ts` | HPS, BZBLINK | **Périodes, missions réelles, impact** (les missions actuelles sont génériques) |
+| `src/data/experience.ts` | HPS, BZBLINK | Ajouter le champ `impact` (résultat concret) — masqué tant qu'il commence par « [ » |
 | `src/data/projects.ts` | CyberNest, Silk Vault, LLM Security Lab | **Remplacer les brouillons** par les vraies descriptions, puis retirer `draft: true` |
 | | — | Ajouter vos projets Web/API et AD, et `link` vers les repos |
 | `src/data/certifications.ts` | `verifyUrl`, `date`, `badge` | Liens de vérification exacts (Credly / INE / Cisco). Sans lien, le bouton est masqué |
@@ -80,7 +80,6 @@ npm start            # sert /out en local pour tester la version finale
 | `src/data/labs.ts` | `url`, `stat` | URLs de **vos profils** THM / HTB / Root-Me + stats (rang, %) |
 | | `events` | Classement exact au Carrefour National des Informaticiens 3.0 |
 | `src/data/skills.ts` | `level` | Ajuster les niveaux (core / solid / growing) |
-| `src/app/layout.tsx` | `siteUrl` | URL finale (ou variable `NEXT_PUBLIC_SITE_URL`) |
 
 **Badges de certification** : placez les images dans `public/images/badges/` puis renseignez `badge: "/images/badges/ejpt.png"`.
 
@@ -90,30 +89,28 @@ npm start            # sert /out en local pour tester la version finale
 
 ---
 
-## 5. Déploiement sur GitHub Pages
+## 5. Déploiement sur GitHub Pages (Windows + GitHub Desktop)
 
-### Option A — `https://<pseudo>.github.io` (recommandé)
-1. Créez un repo nommé exactement **`<pseudo>.github.io`**.
-2. Poussez le projet :
-   ```bash
-   git init && git add . && git commit -m "portfolio"
-   git branch -M main
-   git remote add origin https://github.com/<pseudo>/<pseudo>.github.io.git
-   git push -u origin main
-   ```
-3. Sur GitHub : **Settings → Pages → Build and deployment → Source : GitHub Actions**.
-4. Le workflow `.github/workflows/deploy.yml` build et publie à chaque `push`. (~2 min)
+Dépôt : `https://github.com/Diraa-moncef/Diraa-moncef.github.io` · branche `main`
+Site publié : **https://diraa-moncef.github.io**
 
-### Option B — `https://<pseudo>.github.io/portfolio`
-Même procédure avec un repo nommé `portfolio` : le workflow détecte le nom du repo et règle le `basePath` tout seul.
-Pour tester ce mode en local : `NEXT_PUBLIC_BASE_PATH=/portfolio npm run build`.
+1. **Extraire le ZIP** : clic droit sur `MONCEF_DIRAA_PORTFOLIO_GITHUB_READY.zip` → *Extraire tout…* → *Extraire*.
+2. **GitHub Desktop** : *File → Clone repository…* → onglet *GitHub.com* → `Diraa-moncef/Diraa-moncef.github.io` → *Clone* (si déjà cloné : sélectionnez-le dans *Current repository*).
+3. *Repository → Show in Explorer* : le dossier du dépôt s'ouvre.
+4. Copiez **tout le contenu** du dossier extrait (`.github`, `public`, `src`, `package.json`…) dans ce dossier. Remplacez les fichiers si Windows le demande. **Ne supprimez pas le dossier caché `.git`.**
+   - Pour voir `.github` dans l'Explorateur : *Affichage → Afficher → Éléments masqués*.
+5. Dans GitHub Desktop, *Summary* : `Portfolio 3D` → **Commit to main**.
+6. **Push origin** (bouton en haut).
+7. Sur github.com, dans le dépôt : **Settings → Pages**.
+8. *Build and deployment → Source* : **GitHub Actions**.
+9. Onglet **Actions** : le workflow « Deploy portfolio to GitHub Pages » tourne (≈ 2 min) → coche verte = publié.
+10. Ouvrez **https://diraa-moncef.github.io** (Ctrl + F5 pour forcer le rafraîchissement).
 
-### Recommandations
-- Ajoutez un **nom de domaine** (ex. `moncefdiraa.com`) : Settings → Pages → Custom domain, puis fichier `public/CNAME`.
-- Vérifiez le score Lighthouse après déploiement (Chrome DevTools → Lighthouse).
-- Alternative sans configuration : **Vercel** ou **Netlify** (import du repo, build `npm run build`, dossier `out`).
+**Mettre à jour le site plus tard** : modifiez un fichier (ex. `src/data/projects.ts`) → GitHub Desktop → *Commit to main* → *Push origin*. Le site se republie tout seul.
 
----
+**Remplacer le CV** : remplacez `public/cv/Moncef-DIRAA-CV.pdf` en gardant **exactement** ce nom → commit → push.
+
+**En cas d'échec (croix rouge dans Actions)** : cliquez sur l'exécution → *build* → lisez l'étape en rouge. Le workflow vérifie automatiquement la présence de `out/cv/Moncef-DIRAA-CV.pdf`.
 
 ## 6. Easter eggs de la console
 `help` · `whoami` · `skills` · `projects` · `certs` · `contact` · `cv` · `goto <section>` · `ls` · `cat flag.txt` · `wanted` · `sudo su` · `clear` · ↑/↓ pour l'historique.

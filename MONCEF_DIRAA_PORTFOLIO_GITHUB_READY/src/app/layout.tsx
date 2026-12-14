@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { profile } from "@/data/profile";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.github.io"; // TODO: votre URL GitHub Pages
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://diraa-moncef.github.io";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const metadata: Metadata = {

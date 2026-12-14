@@ -20,6 +20,7 @@ export const ctfCategories = [
 ];
 
 export const events = [
+  { name: "Simulation de crise cyber « Kasbah »", detail: "Participation", year: "" }, // TODO: année
   { name: "MACC 2026", detail: "Participation", year: "2026" },
   { name: "Carrefour National des Informaticiens 3.0", detail: "CTF · AIAC", year: "2026" }, // TODO: préciser le classement
   { name: "CTF EMSIxploit", detail: "Organisation", year: "" },

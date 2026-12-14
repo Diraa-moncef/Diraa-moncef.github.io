@@ -1,2 +1,0 @@
-Déposez ici votre CV au format PDF sous le nom :  Moncef-DIRAA-CV.pdf
-(ou changez le chemin `cvUrl` dans src/data/profile.ts)

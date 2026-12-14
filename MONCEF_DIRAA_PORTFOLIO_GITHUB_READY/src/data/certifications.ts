@@ -25,6 +25,14 @@ export const obtained: Cert[] = [
     highlight: true,
     domain: "offense",
   },
+  {
+    name: "CompTIA Security+",
+    short: "Sec+",
+    issuer: "CompTIA",
+    date: "", // TODO
+    verifyUrl: "", // TODO: lien Credly / CompTIA
+    domain: "defense",
+  },
   { name: "Cisco CyberOps Associate", short: "CyberOps", issuer: "Cisco Networking Academy", verifyUrl: "", domain: "defense" },
   { name: "CCNA 1, 2 & 3", short: "CCNA", issuer: "Cisco Networking Academy", verifyUrl: "", domain: "network" },
   { name: "Network Security Essentials", short: "NSE", issuer: "Cisco Networking Academy", verifyUrl: "", domain: "network" },

@@ -30,7 +30,10 @@ export default function Navbar() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "border-b border-white/[0.06] bg-void/75 backdrop-blur-xl" : ""}`}>
       <nav className="container-x flex h-16 items-center justify-between" aria-label="Navigation principale">
         <a href="#top" className="group flex items-center gap-2.5 font-mono text-sm">
-          <span className="grid h-8 w-8 place-items-center rounded-md border border-crimson-500/40 bg-crimson-500/10 text-xs font-bold text-crimson-400 transition group-hover:shadow-glow-sm">MD</span>
+          <span className="relative h-9 w-9 overflow-hidden rounded-full border border-crimson-500/50 bg-bone-50 ring-2 ring-crimson-500/10 transition group-hover:shadow-glow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset("/images/avatar.webp")} alt={profile.name} width={36} height={36} className="h-full w-full object-cover" />
+          </span>
           <span className="hidden text-bone-200 sm:inline">
             <span className="text-crimson-400">~/</span>{profile.handle}
           </span>
